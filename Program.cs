@@ -7,73 +7,101 @@
             Sucursal centro = new Sucursal { Nombre = "Centro" };
             Sucursal norte = new Sucursal { Nombre = "Norte" };
 
-            int opSucursal;
-            do
-            {
-                Console.WriteLine("Seleccione sucursal:");
-                Console.WriteLine("1 - Centro");
-                Console.WriteLine("2 - Norte");
-            } while (!int.TryParse(Console.ReadLine(), out opSucursal) || (opSucursal != 1 && opSucursal != 2));
-
-            Sucursal sucursal = opSucursal == 1 ? centro : norte;
-
-            int opcion;
-
-            do
+            while (true)
             {
                 Console.Clear();
-                Console.WriteLine($"Sucursal actual: {sucursal.Nombre}");
 
-                Console.WriteLine("\nSeleccione acción:");
-                Console.WriteLine("1 - Agregar producto");
-                Console.WriteLine("2 - Listar productos");
-                Console.WriteLine("3 - Vender producto");
-                Console.WriteLine("0 - Salir");
-
-                while (!int.TryParse(Console.ReadLine(), out opcion) || opcion < 0 || opcion > 3)
+                int opSucursal;
+                do
                 {
-                    Console.WriteLine("Opción inválida:");
-                }
+                    Console.WriteLine("Seleccione sucursal:");
+                    Console.WriteLine("1 - Centro");
+                    Console.WriteLine("2 - Norte");
+                } while (!int.TryParse(Console.ReadLine(), out opSucursal) || (opSucursal != 1 && opSucursal != 2));
 
-                Console.Clear();
-                Console.WriteLine($"Sucursal actual: {sucursal.Nombre}");
+                Sucursal sucursal = opSucursal == 1 ? centro : norte;
 
-                switch (opcion)
+                int opcion;
+
+                do
                 {
-                    case 1:
-                        AgregarProducto(sucursal);
-                        break;
+                    Console.Clear();
+                    Console.WriteLine($"Sucursal actual: {sucursal.Nombre}");
 
-                    case 2:
-                        sucursal.ListarProductos();
-                        break;
+                    Console.WriteLine("\nSeleccione acción:");
+                    Console.WriteLine("1 - Agregar producto");
+                    Console.WriteLine("2 - Listar productos");
+                    Console.WriteLine("3 - Vender producto");
+                    Console.WriteLine("0 - Cambiar sucursal");
 
-                    case 3:
-                        sucursal.RegistrarVenta();
-                        break;
-                }
+                    while (!int.TryParse(Console.ReadLine(), out opcion) || opcion < 0 || opcion > 3)
+                    {
+                        Console.WriteLine("Opción inválida:");
+                    }
 
-                if (opcion != 0)
-                {
-                    Console.WriteLine("\nPresione una tecla para continuar...");
-                    Console.ReadKey();
-                }
+                    Console.Clear();
+                    Console.WriteLine($"Sucursal actual: {sucursal.Nombre}");
 
-            } while (opcion != 0);
+                    switch (opcion)
+                    {
+                        case 1:
+                            AgregarProducto(sucursal);
+                            break;
+
+                        case 2:
+                            sucursal.ListarProductos();
+                            break;
+
+                        case 3:
+                            sucursal.RegistrarVenta();
+                            break;
+                    }
+
+                    if (opcion != 0)
+                    {
+                        Console.WriteLine("\nPresione una tecla para continuar...");
+                        Console.ReadKey();
+                    }
+
+                } while (opcion != 0);
+            }
         }
 
         static void AgregarProducto(Sucursal sucursal)
         {
             int tipo;
-            do
+
+            while (true)
             {
+                Console.Clear();
+                Console.WriteLine($"Sucursal actual: {sucursal.Nombre}");
                 Console.WriteLine("Seleccione tipo de producto:");
                 Console.WriteLine("1 - Televisor");
                 Console.WriteLine("2 - Heladera");
                 Console.WriteLine("3 - Lavarropas");
-            } while (!int.TryParse(Console.ReadLine(), out tipo) || tipo < 1 || tipo > 3);
 
-            Producto? p = null;
+                string input = Console.ReadLine() ?? "";
+
+                if (!int.TryParse(input, out tipo) || tipo < 1 || tipo > 3)
+                {
+                    Console.WriteLine("\nOpción inválida o producto no disponible.");
+                    Console.WriteLine("1 - Intentar nuevamente");
+                    Console.WriteLine("2 - Volver al menú");
+
+                    string opcion = Console.ReadLine() ?? "";
+
+                    if (opcion == "2")
+                    {
+                        return;
+                    }
+
+                    continue;
+                }
+
+                break;
+            }
+
+            Producto p = null;
 
             if (tipo == 1) p = new Televisores();
             else if (tipo == 2) p = new Heladeras();
@@ -93,13 +121,13 @@
             }
             p.Codigo = codigo;
 
-            string? nombre;
+            string nombre;
             do
             {
                 Console.Write("Nombre: ");
-                nombre = Console.ReadLine();
+                nombre = Console.ReadLine() ?? "";
             } while (string.IsNullOrWhiteSpace(nombre));
-            p.Nombre = nombre!;
+            p.Nombre = nombre;
 
             double precio;
             Console.Write("Precio: ");
@@ -127,14 +155,14 @@
                 }
                 tv.Pulgadas = pulgadas;
 
-                string? tipoPantalla;
+                string tipoPantalla;
                 do
                 {
                     Console.Write("Tipo pantalla (LED/LCD/OLED): ");
-                    tipoPantalla = Console.ReadLine();
+                    tipoPantalla = Console.ReadLine() ?? "";
                 } while (!Array.Exists(Tipos.TiposPantalla, t => t.Equals(tipoPantalla, StringComparison.OrdinalIgnoreCase)));
 
-                tv.TipoPantalla = tipoPantalla!;
+                tv.TipoPantalla = tipoPantalla;
             }
             else if (p is Heladeras h)
             {
@@ -146,14 +174,14 @@
                 }
                 h.CapacidadL = capacidad;
 
-                string? tipoHeladera;
+                string tipoHeladera;
                 do
                 {
                     Console.Write("Tipo (Freezer/NoFrost): ");
-                    tipoHeladera = Console.ReadLine();
+                    tipoHeladera = Console.ReadLine() ?? "";
                 } while (!Array.Exists(Tipos.TiposHeladera, t => t.Equals(tipoHeladera, StringComparison.OrdinalIgnoreCase)));
 
-                h.Tipo = tipoHeladera!;
+                h.Tipo = tipoHeladera;
             }
             else if (p is Lavarropas l)
             {
@@ -165,14 +193,14 @@
                 }
                 l.Carga = carga;
 
-                string? tipoLavarropas;
+                string tipoLavarropas;
                 do
                 {
                     Console.Write("Tipo (Automatico/SemiAutomatico): ");
-                    tipoLavarropas = Console.ReadLine();
+                    tipoLavarropas = Console.ReadLine() ?? "";
                 } while (!Array.Exists(Tipos.TiposLavarropas, t => t.Equals(tipoLavarropas, StringComparison.OrdinalIgnoreCase)));
 
-                l.Tipo = tipoLavarropas!;
+                l.Tipo = tipoLavarropas;
             }
 
             sucursal.AgregarProducto(p);

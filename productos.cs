@@ -11,7 +11,7 @@ namespace tienda
 
     public abstract class Producto
     {
-        public string Nombre { get; set; }
+        public string Nombre { get; set; } = "";
         public int Codigo { get; set; }
         public double Precio { get; set; }
         public int StockDisponible { get; set; }
@@ -23,7 +23,7 @@ namespace tienda
             Console.WriteLine($"Código: {Codigo}");
             Console.WriteLine($"Nombre: {Nombre}");
             Console.WriteLine($"Precio: {Precio}");
-            Console.WriteLine($"Precio final: {CalcularPrecioFinal()}");
+            Console.WriteLine($"Precio final: {CalcularPrecioFinal():F2}");
             Console.WriteLine($"Stock: {StockDisponible}");
         }
     }
@@ -31,7 +31,7 @@ namespace tienda
     public class Televisores : Producto
     {
         public int Pulgadas { get; set; }
-        public string TipoPantalla { get; set; }
+        public string TipoPantalla { get; set; } = "";
 
         public override double CalcularPrecioFinal()
         {
@@ -42,7 +42,7 @@ namespace tienda
     public class Heladeras : Producto
     {
         public int CapacidadL { get; set; }
-        public string Tipo { get; set; }
+        public string Tipo { get; set; } = "";
 
         public override double CalcularPrecioFinal()
         {
@@ -53,7 +53,7 @@ namespace tienda
     public class Lavarropas : Producto
     {
         public int Carga { get; set; }
-        public string Tipo { get; set; }
+        public string Tipo { get; set; } = "";
 
         public override double CalcularPrecioFinal()
         {
